@@ -1,0 +1,56 @@
+{
+ "name": "Qwen3.5-9B",
+ "model": "Qwen/Qwen3.5-9B",
+ "agent": "direct",
+ "condition": "direct, greedy, 6,144 tok",
+ "max_tokens": "6,144",
+ "split": "holdout_v1",
+ "kind": "score",
+ "n": 338,
+ "correct": 141,
+ "pct": 41.7,
+ "ci95": [
+  36.6,
+  47.0
+ ],
+ "answered": 225,
+ "by_method": {
+  "pile_axial": [
+   28,
+   62
+  ],
+  "pile_group": [
+   18,
+   36
+  ],
+  "retaining_wall": [
+   26,
+   77
+  ],
+  "seepage": [
+   21,
+   41
+  ],
+  "shallow_bearing": [
+   20,
+   42
+  ],
+  "shallow_settlement": [
+   7,
+   37
+  ],
+  "slope_stability": [
+   21,
+   43
+  ]
+ },
+ "unchanged_pct": 40.5,
+ "reworded_pct": 45.7,
+ "date": "2026-11-19",
+ "protocol": "Fixed system and user prompt (geotechbench/prompts.py); open models served with vLLM, non-thinking mode unless stated, T 0.6, top-p 0.95, top-k 20 for sampled conditions.",
+ "notes": "Shorter output budget; reference row for the 9B SFT row.",
+ "source": "paper (Table 7)",
+ "data_version": "0.4.1",
+ "paper_key": "QBaseSix",
+ "slug": "qwen3-5-9b-direct-greedy-6-144-tok"
+}

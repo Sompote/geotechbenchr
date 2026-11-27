@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this harness or leaderboard, please cite it and the GeoTechBench benchmark."
+title: "GeoTechBench: evaluation harness and leaderboard for geotechnical design calculations"
+version: 0.4.1
+date-released: 2026-11-27
+license: MIT
+authors:
+  - family-names: Youwai
+    given-names: Sompote
+    affiliation: "AI Research Group, King Mongkut's University of Technology Thonburi"
+references:
+  - type: data
+    title: "GeoTechBench v0.4.1, public tier"
+    url: "https://github.com/tipokkitkobsin/geotechbench-v0.4-public"

@@ -1,0 +1,56 @@
+{
+ "name": "Qwen3.5-9B",
+ "model": "Qwen/Qwen3.5-9B",
+ "agent": "vote",
+ "condition": "pass@8 (any of 8 samples right), 8,192 tok",
+ "max_tokens": "8,192",
+ "split": "holdout_v1",
+ "kind": "oracle",
+ "n": 338,
+ "correct": 221,
+ "pct": 65.4,
+ "ci95": [
+  60.2,
+  70.3
+ ],
+ "answered": 338,
+ "by_method": {
+  "pile_axial": [
+   38,
+   62
+  ],
+  "pile_group": [
+   26,
+   36
+  ],
+  "retaining_wall": [
+   47,
+   77
+  ],
+  "seepage": [
+   31,
+   41
+  ],
+  "shallow_bearing": [
+   37,
+   42
+  ],
+  "shallow_settlement": [
+   14,
+   37
+  ],
+  "slope_stability": [
+   28,
+   43
+  ]
+ },
+ "unchanged_pct": 59.9,
+ "reworded_pct": 82.7,
+ "date": "2026-11-19",
+ "protocol": "Fixed system and user prompt (geotechbench/prompts.py); open models served with vLLM, non-thinking mode unless stated, T 0.6, top-p 0.95, top-k 20 for sampled conditions.",
+ "notes": "Upper bound, not a deployable score.",
+ "source": "paper (Table 7)",
+ "data_version": "0.4.1",
+ "paper_key": "QOracle",
+ "slug": "qwen3-5-9b-pass-8-any-of-8-samples-right-8-192-tok"
+}

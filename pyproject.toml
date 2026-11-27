@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geotechbench"
+version = "0.4.1"
+description = "Evaluation harness and leaderboard for GeoTechBench: graded geotechnical design calculations for language models"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT (code); see DATA_NOTICE.md for the benchmark items" }
+authors = [{ name = "Sompote Youwai" }]
+keywords = ["benchmark", "geotechnical engineering", "llm evaluation", "civil engineering"]
+dependencies = []
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=0.70"]
+openai = ["openai>=1.40"]
+all = ["anthropic>=0.70", "openai>=1.40"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+gtb = "geotechbench.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["geotechbench*"]
+
+[tool.setuptools.package-data]
+geotechbench = ["data/*.jsonl", "data/*.json", "data/*.md"]

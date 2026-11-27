@@ -1,0 +1,62 @@
+{
+ "name": "Gemma-4-12B-it",
+ "model": "google/gemma-4-12B-it",
+ "agent": "vote",
+ "condition": "majority vote of 8 samples, 8,192 tok",
+ "max_tokens": "8,192",
+ "split": "holdout_v1",
+ "kind": "score",
+ "n": 338,
+ "correct": 146,
+ "pct": 43.2,
+ "ci95": [
+  38.0,
+  48.5
+ ],
+ "answered": 336,
+ "by_method": {
+  "pile_axial": [
+   32,
+   62
+  ],
+  "pile_group": [
+   15,
+   36
+  ],
+  "retaining_wall": [
+   27,
+   77
+  ],
+  "seepage": [
+   16,
+   41
+  ],
+  "shallow_bearing": [
+   29,
+   42
+  ],
+  "shallow_settlement": [
+   4,
+   37
+  ],
+  "slope_stability": [
+   23,
+   43
+  ]
+ },
+ "unchanged_pct": 43.6,
+ "reworded_pct": 42.0,
+ "date": "2026-11-19",
+ "protocol": "Fixed system and user prompt (geotechbench/prompts.py); open models served with vLLM, non-thinking mode unless stated, T 0.6, top-p 0.95, top-k 20 for sampled conditions.",
+ "notes": "FP8 weights, text only, RTX 5090.",
+ "source": "paper (Table 7)",
+ "data_version": "0.4.1",
+ "paper_key": "GVote",
+ "vs_baseline": {
+  "baseline": "GBase",
+  "gained": 43,
+  "lost": 14,
+  "mcnemar_p": 0.000154
+ },
+ "slug": "gemma-4-12b-it-majority-vote-of-8-samples-8-192-tok"
+}

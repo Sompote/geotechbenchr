@@ -1,0 +1,62 @@
+{
+ "name": "Qwen3.5-9B",
+ "model": "Qwen/Qwen3.5-9B",
+ "agent": "direct",
+ "condition": "direct, thinking mode (first sample, T 0.6), 14,336 tok",
+ "max_tokens": "14,336",
+ "split": "holdout_v1",
+ "kind": "score",
+ "n": 338,
+ "correct": 159,
+ "pct": 47.0,
+ "ci95": [
+  41.8,
+  52.4
+ ],
+ "answered": 188,
+ "by_method": {
+  "pile_axial": [
+   35,
+   62
+  ],
+  "pile_group": [
+   21,
+   36
+  ],
+  "retaining_wall": [
+   36,
+   77
+  ],
+  "seepage": [
+   20,
+   41
+  ],
+  "shallow_bearing": [
+   23,
+   42
+  ],
+  "shallow_settlement": [
+   7,
+   37
+  ],
+  "slope_stability": [
+   17,
+   43
+  ]
+ },
+ "unchanged_pct": 44.4,
+ "reworded_pct": 55.6,
+ "date": "2026-11-19",
+ "protocol": "Fixed system and user prompt (geotechbench/prompts.py); open models served with vLLM, non-thinking mode unless stated, T 0.6, top-p 0.95, top-k 20 for sampled conditions.",
+ "notes": "Thinking mode on.",
+ "source": "paper (Table 7)",
+ "data_version": "0.4.1",
+ "paper_key": "QThink",
+ "vs_baseline": {
+  "baseline": "QBase",
+  "gained": 41,
+  "lost": 32,
+  "mcnemar_p": 0.349
+ },
+ "slug": "qwen3-5-9b-direct-thinking-mode-first-sample-t-0-6-14-336-tok"
+}

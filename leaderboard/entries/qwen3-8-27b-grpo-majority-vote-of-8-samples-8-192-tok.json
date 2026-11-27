@@ -1,0 +1,62 @@
+{
+ "name": "Qwen3.8-27B + GRPO",
+ "model": "Qwen/Qwen3.8-27B + LoRA",
+ "agent": "vote",
+ "condition": "majority vote of 8 samples, 8,192 tok",
+ "max_tokens": "8,192",
+ "split": "holdout_v1",
+ "kind": "score",
+ "n": 338,
+ "correct": 243,
+ "pct": 71.9,
+ "ci95": [
+  66.9,
+  76.4
+ ],
+ "answered": 324,
+ "by_method": {
+  "pile_axial": [
+   46,
+   62
+  ],
+  "pile_group": [
+   25,
+   36
+  ],
+  "retaining_wall": [
+   52,
+   77
+  ],
+  "seepage": [
+   37,
+   41
+  ],
+  "shallow_bearing": [
+   29,
+   42
+  ],
+  "shallow_settlement": [
+   19,
+   37
+  ],
+  "slope_stability": [
+   35,
+   43
+  ]
+ },
+ "unchanged_pct": 69.6,
+ "reworded_pct": 79.0,
+ "date": "2026-11-19",
+ "protocol": "Fixed system and user prompt (geotechbench/prompts.py); open models served with vLLM, non-thinking mode unless stated, T 0.6, top-p 0.95, top-k 20 for sampled conditions.",
+ "notes": "GRPO pilot, 50 steps, tolerance reward.",
+ "source": "paper (Table 7)",
+ "data_version": "0.4.1",
+ "paper_key": "QBigGrpoVote",
+ "vs_baseline": {
+  "baseline": "QBigVote",
+  "gained": 13,
+  "lost": 15,
+  "mcnemar_p": 0.851
+ },
+ "slug": "qwen3-8-27b-grpo-majority-vote-of-8-samples-8-192-tok"
+}

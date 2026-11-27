@@ -1,0 +1,56 @@
+{
+ "name": "GPT-6.1-terra",
+ "model": "openai/gpt-6.1-terra via Codex CLI",
+ "agent": "tellushive",
+ "condition": "TellusHive agent + calculation tools (Codex)",
+ "max_tokens": "CLI",
+ "split": "holdout_v1",
+ "kind": "score",
+ "n": 338,
+ "correct": 324,
+ "pct": 95.9,
+ "ci95": [
+  93.2,
+  97.5
+ ],
+ "answered": 338,
+ "by_method": {
+  "pile_axial": [
+   54,
+   62
+  ],
+  "pile_group": [
+   36,
+   36
+  ],
+  "retaining_wall": [
+   75,
+   77
+  ],
+  "seepage": [
+   37,
+   41
+  ],
+  "shallow_bearing": [
+   42,
+   42
+  ],
+  "shallow_settlement": [
+   37,
+   37
+  ],
+  "slope_stability": [
+   43,
+   43
+  ]
+ },
+ "unchanged_pct": 94.6,
+ "reworded_pct": 100.0,
+ "date": "2026-11-19",
+ "protocol": "Fixed system and user prompt (geotechbench/prompts.py); open models served with vLLM, non-thinking mode unless stated, T 0.6, top-p 0.95, top-k 20 for sampled conditions.",
+ "notes": "Single TellusHive agent; Codex CLI (reasoning effort medium) with TellusHive tools over MCP.",
+ "source": "paper (Table 7)",
+ "data_version": "0.4.1",
+ "paper_key": "CodexAgent",
+ "slug": "gpt-6-1-terra-tellushive-agent-calculation-tools-codex"
+}

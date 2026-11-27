@@ -1,0 +1,56 @@
+{
+ "name": "Qwen3.8-27B",
+ "model": "Qwen/Qwen3.8-27B",
+ "agent": "direct",
+ "condition": "direct, greedy, 8,192 tok",
+ "max_tokens": "8,192",
+ "split": "holdout_v1",
+ "kind": "score",
+ "n": 338,
+ "correct": 206,
+ "pct": 60.9,
+ "ci95": [
+  55.7,
+  66.0
+ ],
+ "answered": 287,
+ "by_method": {
+  "pile_axial": [
+   42,
+   62
+  ],
+  "pile_group": [
+   24,
+   36
+  ],
+  "retaining_wall": [
+   46,
+   77
+  ],
+  "seepage": [
+   30,
+   41
+  ],
+  "shallow_bearing": [
+   25,
+   42
+  ],
+  "shallow_settlement": [
+   11,
+   37
+  ],
+  "slope_stability": [
+   28,
+   43
+  ]
+ },
+ "unchanged_pct": 57.2,
+ "reworded_pct": 72.8,
+ "date": "2026-11-19",
+ "protocol": "Fixed system and user prompt (geotechbench/prompts.py); open models served with vLLM, non-thinking mode unless stated, T 0.6, top-p 0.95, top-k 20 for sampled conditions.",
+ "notes": "No fine-tuning. A100 80 GB, bf16.",
+ "source": "paper (Table 7)",
+ "data_version": "0.4.1",
+ "paper_key": "QBig",
+ "slug": "qwen3-8-27b-direct-greedy-8-192-tok"
+}

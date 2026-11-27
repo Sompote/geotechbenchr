@@ -1,0 +1,62 @@
+{
+ "name": "Qwen3.8-27B + GRPO",
+ "model": "Qwen/Qwen3.8-27B + LoRA",
+ "agent": "direct",
+ "condition": "direct, greedy, 8,192 tok",
+ "max_tokens": "8,192",
+ "split": "holdout_v1",
+ "kind": "score",
+ "n": 338,
+ "correct": 199,
+ "pct": 58.9,
+ "ci95": [
+  53.6,
+  64.0
+ ],
+ "answered": 297,
+ "by_method": {
+  "pile_axial": [
+   43,
+   62
+  ],
+  "pile_group": [
+   26,
+   36
+  ],
+  "retaining_wall": [
+   44,
+   77
+  ],
+  "seepage": [
+   26,
+   41
+  ],
+  "shallow_bearing": [
+   19,
+   42
+  ],
+  "shallow_settlement": [
+   11,
+   37
+  ],
+  "slope_stability": [
+   30,
+   43
+  ]
+ },
+ "unchanged_pct": 56.0,
+ "reworded_pct": 67.9,
+ "date": "2026-11-19",
+ "protocol": "Fixed system and user prompt (geotechbench/prompts.py); open models served with vLLM, non-thinking mode unless stated, T 0.6, top-p 0.95, top-k 20 for sampled conditions.",
+ "notes": "GRPO pilot, 50 steps, tolerance reward.",
+ "source": "paper (Table 7)",
+ "data_version": "0.4.1",
+ "paper_key": "QBigGrpo",
+ "vs_baseline": {
+  "baseline": "QBig",
+  "gained": 18,
+  "lost": 25,
+  "mcnemar_p": 0.36
+ },
+ "slug": "qwen3-8-27b-grpo-direct-greedy-8-192-tok"
+}

@@ -1,0 +1,56 @@
+{
+ "name": "Gemma-4-12B-it",
+ "model": "google/gemma-4-12B-it",
+ "agent": "direct",
+ "condition": "direct, greedy, 8,192 tok",
+ "max_tokens": "8,192",
+ "split": "holdout_v1",
+ "kind": "score",
+ "n": 338,
+ "correct": 117,
+ "pct": 34.6,
+ "ci95": [
+  29.7,
+  39.8
+ ],
+ "answered": 326,
+ "by_method": {
+  "pile_axial": [
+   28,
+   62
+  ],
+  "pile_group": [
+   12,
+   36
+  ],
+  "retaining_wall": [
+   22,
+   77
+  ],
+  "seepage": [
+   11,
+   41
+  ],
+  "shallow_bearing": [
+   19,
+   42
+  ],
+  "shallow_settlement": [
+   4,
+   37
+  ],
+  "slope_stability": [
+   21,
+   43
+  ]
+ },
+ "unchanged_pct": 36.2,
+ "reworded_pct": 29.6,
+ "date": "2026-11-19",
+ "protocol": "Fixed system and user prompt (geotechbench/prompts.py); open models served with vLLM, non-thinking mode unless stated, T 0.6, top-p 0.95, top-k 20 for sampled conditions.",
+ "notes": "FP8 weights, text only, RTX 5090.",
+ "source": "paper (Table 7)",
+ "data_version": "0.4.1",
+ "paper_key": "GBase",
+ "slug": "gemma-4-12b-it-direct-greedy-8-192-tok"
+}

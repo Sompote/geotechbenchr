@@ -1,0 +1,62 @@
+{
+ "name": "Qwen3.5-9B",
+ "model": "Qwen/Qwen3.5-9B",
+ "agent": "vote",
+ "condition": "majority vote of 8 samples, 8,192 tok",
+ "max_tokens": "8,192",
+ "split": "holdout_v1",
+ "kind": "score",
+ "n": 338,
+ "correct": 186,
+ "pct": 55.0,
+ "ci95": [
+  49.7,
+  60.2
+ ],
+ "answered": 314,
+ "by_method": {
+  "pile_axial": [
+   37,
+   62
+  ],
+  "pile_group": [
+   23,
+   36
+  ],
+  "retaining_wall": [
+   36,
+   77
+  ],
+  "seepage": [
+   30,
+   41
+  ],
+  "shallow_bearing": [
+   29,
+   42
+  ],
+  "shallow_settlement": [
+   7,
+   37
+  ],
+  "slope_stability": [
+   24,
+   43
+  ]
+ },
+ "unchanged_pct": 52.5,
+ "reworded_pct": 63.0,
+ "date": "2026-11-19",
+ "protocol": "Fixed system and user prompt (geotechbench/prompts.py); open models served with vLLM, non-thinking mode unless stated, T 0.6, top-p 0.95, top-k 20 for sampled conditions.",
+ "notes": "Self-consistency, no reference used to pick the answer. RTX 5090.",
+ "source": "paper (Table 7)",
+ "data_version": "0.4.1",
+ "paper_key": "QVote",
+ "vs_baseline": {
+  "baseline": "QBase",
+  "gained": 44,
+  "lost": 8,
+  "mcnemar_p": 4.04e-07
+ },
+ "slug": "qwen3-5-9b-majority-vote-of-8-samples-8-192-tok"
+}

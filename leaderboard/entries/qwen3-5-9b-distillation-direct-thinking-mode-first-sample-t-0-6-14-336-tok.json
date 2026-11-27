@@ -1,0 +1,62 @@
+{
+ "name": "Qwen3.5-9B + distillation",
+ "model": "Qwen/Qwen3.5-9B + LoRA",
+ "agent": "direct",
+ "condition": "direct, thinking mode (first sample, T 0.6), 14,336 tok",
+ "max_tokens": "14,336",
+ "split": "holdout_v1",
+ "kind": "score",
+ "n": 338,
+ "correct": 93,
+ "pct": 27.5,
+ "ci95": [
+  23.0,
+  32.5
+ ],
+ "answered": 108,
+ "by_method": {
+  "pile_axial": [
+   26,
+   62
+  ],
+  "pile_group": [
+   13,
+   36
+  ],
+  "retaining_wall": [
+   14,
+   77
+  ],
+  "seepage": [
+   13,
+   41
+  ],
+  "shallow_bearing": [
+   14,
+   42
+  ],
+  "shallow_settlement": [
+   2,
+   37
+  ],
+  "slope_stability": [
+   11,
+   43
+  ]
+ },
+ "unchanged_pct": 28.0,
+ "reworded_pct": 25.9,
+ "date": "2026-11-19",
+ "protocol": "Fixed system and user prompt (geotechbench/prompts.py); open models served with vLLM, non-thinking mode unless stated, T 0.6, top-p 0.95, top-k 20 for sampled conditions.",
+ "notes": "QLoRA on DeepSeek-V4.1-Flash reasoning traces; 68 % of samples reach the token limit.",
+ "source": "paper (Table 7)",
+ "data_version": "0.4.1",
+ "paper_key": "QDist",
+ "vs_baseline": {
+  "baseline": "QThink",
+  "gained": 15,
+  "lost": 81,
+  "mcnemar_p": 4.03e-12
+ },
+ "slug": "qwen3-5-9b-distillation-direct-thinking-mode-first-sample-t-0-6-14-336-tok"
+}

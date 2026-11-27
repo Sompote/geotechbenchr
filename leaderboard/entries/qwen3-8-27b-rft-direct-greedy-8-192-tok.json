@@ -1,0 +1,62 @@
+{
+ "name": "Qwen3.8-27B + RFT",
+ "model": "Qwen/Qwen3.8-27B + LoRA",
+ "agent": "direct",
+ "condition": "direct, greedy, 8,192 tok",
+ "max_tokens": "8,192",
+ "split": "holdout_v1",
+ "kind": "score",
+ "n": 338,
+ "correct": 195,
+ "pct": 57.7,
+ "ci95": [
+  52.4,
+  62.8
+ ],
+ "answered": 293,
+ "by_method": {
+  "pile_axial": [
+   43,
+   62
+  ],
+  "pile_group": [
+   19,
+   36
+  ],
+  "retaining_wall": [
+   43,
+   77
+  ],
+  "seepage": [
+   27,
+   41
+  ],
+  "shallow_bearing": [
+   26,
+   42
+  ],
+  "shallow_settlement": [
+   9,
+   37
+  ],
+  "slope_stability": [
+   28,
+   43
+  ]
+ },
+ "unchanged_pct": 54.9,
+ "reworded_pct": 66.7,
+ "date": "2026-11-19",
+ "protocol": "Fixed system and user prompt (geotechbench/prompts.py); open models served with vLLM, non-thinking mode unless stated, T 0.6, top-p 0.95, top-k 20 for sampled conditions.",
+ "notes": "QLoRA on the model's own correct train-split solutions (rejection-sampling fine-tuning).",
+ "source": "paper (Table 7)",
+ "data_version": "0.4.1",
+ "paper_key": "QBigRft",
+ "vs_baseline": {
+  "baseline": "QBig",
+  "gained": 22,
+  "lost": 33,
+  "mcnemar_p": 0.177
+ },
+ "slug": "qwen3-8-27b-rft-direct-greedy-8-192-tok"
+}

@@ -1,0 +1,56 @@
+{
+ "name": "Claude Opus 5.5",
+ "model": "anthropic/claude-opus-5-5 via Claude Code",
+ "agent": "tellushive",
+ "condition": "TellusHive agent + calculation tools (Claude Code)",
+ "max_tokens": "CLI",
+ "split": "holdout_v1",
+ "kind": "score",
+ "n": 338,
+ "correct": 338,
+ "pct": 100.0,
+ "ci95": [
+  98.9,
+  100.0
+ ],
+ "answered": 338,
+ "by_method": {
+  "pile_axial": [
+   62,
+   62
+  ],
+  "pile_group": [
+   36,
+   36
+  ],
+  "retaining_wall": [
+   77,
+   77
+  ],
+  "seepage": [
+   41,
+   41
+  ],
+  "shallow_bearing": [
+   42,
+   42
+  ],
+  "shallow_settlement": [
+   37,
+   37
+  ],
+  "slope_stability": [
+   43,
+   43
+  ]
+ },
+ "unchanged_pct": 100.0,
+ "reworded_pct": 100.0,
+ "date": "2026-11-19",
+ "protocol": "Fixed system and user prompt (geotechbench/prompts.py); open models served with vLLM, non-thinking mode unless stated, T 0.6, top-p 0.95, top-k 20 for sampled conditions.",
+ "notes": "Single TellusHive agent; Claude Code runs as the model with TellusHive tools over MCP (calc_sheet, run_python, design modules, standards search). 81 reworded problems rerun on 0.4.1; 257 unchanged problems keep the release 0.4 answers re-graded with the 0.4.1 keys.",
+ "source": "paper (Table 7)",
+ "data_version": "0.4.1",
+ "paper_key": "ClaudeAgent",
+ "slug": "claude-opus-5-5-tellushive-agent-calculation-tools-claude-code"
+}

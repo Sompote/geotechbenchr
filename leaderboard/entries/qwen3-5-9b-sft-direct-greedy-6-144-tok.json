@@ -1,0 +1,62 @@
+{
+ "name": "Qwen3.5-9B + SFT",
+ "model": "Qwen/Qwen3.5-9B + LoRA",
+ "agent": "direct",
+ "condition": "direct, greedy, 6,144 tok",
+ "max_tokens": "6,144",
+ "split": "holdout_v1",
+ "kind": "score",
+ "n": 338,
+ "correct": 42,
+ "pct": 12.4,
+ "ci95": [
+  9.3,
+  16.4
+ ],
+ "answered": 336,
+ "by_method": {
+  "pile_axial": [
+   10,
+   62
+  ],
+  "pile_group": [
+   7,
+   36
+  ],
+  "retaining_wall": [
+   2,
+   77
+  ],
+  "seepage": [
+   8,
+   41
+  ],
+  "shallow_bearing": [
+   7,
+   42
+  ],
+  "shallow_settlement": [
+   1,
+   37
+  ],
+  "slope_stability": [
+   7,
+   43
+  ]
+ },
+ "unchanged_pct": 11.7,
+ "reworded_pct": 14.8,
+ "date": "2026-11-19",
+ "protocol": "Fixed system and user prompt (geotechbench/prompts.py); open models served with vLLM, non-thinking mode unless stated, T 0.6, top-p 0.95, top-k 20 for sampled conditions.",
+ "notes": "QLoRA on 1,155 verified Claude Opus 5.5 solutions (answer-first summaries).",
+ "source": "paper (Table 7)",
+ "data_version": "0.4.1",
+ "paper_key": "QSft",
+ "vs_baseline": {
+  "baseline": "QBaseSix",
+  "gained": 5,
+  "lost": 104,
+  "mcnemar_p": 3.78e-25
+ },
+ "slug": "qwen3-5-9b-sft-direct-greedy-6-144-tok"
+}

@@ -1,0 +1,62 @@
+{
+ "name": "GPT-6.2-sol",
+ "model": "openai/gpt-6.2-sol via Codex CLI",
+ "agent": "tellushive",
+ "condition": "TellusHive agent + calculation tools (Codex)",
+ "max_tokens": "CLI",
+ "split": "holdout_v1",
+ "kind": "score",
+ "n": 338,
+ "correct": 335,
+ "pct": 99.1,
+ "ci95": [
+  97.4,
+  99.7
+ ],
+ "answered": 338,
+ "by_method": {
+  "pile_axial": [
+   59,
+   62
+  ],
+  "pile_group": [
+   36,
+   36
+  ],
+  "retaining_wall": [
+   77,
+   77
+  ],
+  "seepage": [
+   41,
+   41
+  ],
+  "shallow_bearing": [
+   42,
+   42
+  ],
+  "shallow_settlement": [
+   37,
+   37
+  ],
+  "slope_stability": [
+   43,
+   43
+  ]
+ },
+ "unchanged_pct": 98.8,
+ "reworded_pct": 100.0,
+ "date": "2026-11-19",
+ "protocol": "Fixed system and user prompt (geotechbench/prompts.py); open models served with vLLM, non-thinking mode unless stated, T 0.6, top-p 0.95, top-k 20 for sampled conditions.",
+ "notes": "Single TellusHive agent; Codex CLI with TellusHive tools over MCP.",
+ "source": "paper (Table 7)",
+ "data_version": "0.4.1",
+ "paper_key": "CodexSol",
+ "vs_baseline": {
+  "baseline": "CodexAgent",
+  "gained": 11,
+  "lost": 0,
+  "mcnemar_p": 0.000977
+ },
+ "slug": "gpt-6-2-sol-tellushive-agent-calculation-tools-codex"
+}

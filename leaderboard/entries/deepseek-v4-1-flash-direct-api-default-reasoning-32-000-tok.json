@@ -1,0 +1,56 @@
+{
+ "name": "DeepSeek-V4.1-Flash",
+ "model": "deepseek/deepseek-v4.1-flash-1017 via OpenRouter",
+ "agent": "direct",
+ "condition": "direct, API, default reasoning, 32,000 tok",
+ "max_tokens": "32,000",
+ "split": "holdout_v1",
+ "kind": "score",
+ "n": 338,
+ "correct": 280,
+ "pct": 82.8,
+ "ci95": [
+  78.5,
+  86.5
+ ],
+ "answered": 291,
+ "by_method": {
+  "pile_axial": [
+   52,
+   62
+  ],
+  "pile_group": [
+   30,
+   36
+  ],
+  "retaining_wall": [
+   60,
+   77
+  ],
+  "seepage": [
+   38,
+   41
+  ],
+  "shallow_bearing": [
+   41,
+   42
+  ],
+  "shallow_settlement": [
+   24,
+   37
+  ],
+  "slope_stability": [
+   35,
+   43
+  ]
+ },
+ "unchanged_pct": 79.8,
+ "reworded_pct": 92.6,
+ "date": "2026-11-19",
+ "protocol": "Fixed system and user prompt (geotechbench/prompts.py); open models served with vLLM, non-thinking mode unless stated, T 0.6, top-p 0.95, top-k 20 for sampled conditions.",
+ "notes": "OpenRouter, no tools; run with this harness (gtb run).",
+ "source": "paper (Table 7)",
+ "data_version": "0.4.1",
+ "paper_key": "DSFlash",
+ "slug": "deepseek-v4-1-flash-direct-api-default-reasoning-32-000-tok"
+}

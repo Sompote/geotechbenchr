@@ -1,0 +1,62 @@
+{
+ "name": "Qwen3.8-27B",
+ "model": "Qwen/Qwen3.8-27B",
+ "agent": "vote",
+ "condition": "majority vote of 8 samples, 8,192 tok",
+ "max_tokens": "8,192",
+ "split": "holdout_v1",
+ "kind": "score",
+ "n": 338,
+ "correct": 245,
+ "pct": 72.5,
+ "ci95": [
+  67.5,
+  77.0
+ ],
+ "answered": 319,
+ "by_method": {
+  "pile_axial": [
+   48,
+   62
+  ],
+  "pile_group": [
+   27,
+   36
+  ],
+  "retaining_wall": [
+   53,
+   77
+  ],
+  "seepage": [
+   35,
+   41
+  ],
+  "shallow_bearing": [
+   29,
+   42
+  ],
+  "shallow_settlement": [
+   17,
+   37
+  ],
+  "slope_stability": [
+   36,
+   43
+  ]
+ },
+ "unchanged_pct": 69.6,
+ "reworded_pct": 81.5,
+ "date": "2026-11-19",
+ "protocol": "Fixed system and user prompt (geotechbench/prompts.py); open models served with vLLM, non-thinking mode unless stated, T 0.6, top-p 0.95, top-k 20 for sampled conditions.",
+ "notes": "Self-consistency, no reference used to pick the answer. A100 80 GB, bf16.",
+ "source": "paper (Table 7)",
+ "data_version": "0.4.1",
+ "paper_key": "QBigVote",
+ "vs_baseline": {
+  "baseline": "QBig",
+  "gained": 46,
+  "lost": 7,
+  "mcnemar_p": 4e-08
+ },
+ "slug": "qwen3-8-27b-majority-vote-of-8-samples-8-192-tok"
+}
