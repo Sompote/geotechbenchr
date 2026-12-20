@@ -1,0 +1,69 @@
+{
+ "name": "Qwen4-35B-A3B (NVFP4)",
+ "model": "Qwen/Qwen4-35B-A3B",
+ "agent": "vote",
+ "condition": "majority vote of 8 samples, 8,192 tok",
+ "max_tokens": "8,192",
+ "split": "holdout_v1",
+ "kind": "score",
+ "n": 338,
+ "correct": 199,
+ "pct": 58.9,
+ "ci95": [
+  53.6,
+  64.0
+ ],
+ "answered": 338,
+ "by_method": {
+  "pile_axial": [
+   35,
+   62
+  ],
+  "pile_group": [
+   20,
+   36
+  ],
+  "retaining_wall": [
+   48,
+   77
+  ],
+  "seepage": [
+   21,
+   41
+  ],
+  "shallow_bearing": [
+   32,
+   42
+  ],
+  "shallow_settlement": [
+   13,
+   37
+  ],
+  "slope_stability": [
+   30,
+   43
+  ]
+ },
+ "date": "2026-12-18",
+ "protocol": {
+  "temperature": 0.6,
+  "max_tokens": 8192,
+  "n_samples": 8,
+  "extra_body": {
+   "chat_template_kwargs": {
+    "enable_thinking": false
+   }
+  }
+ },
+ "notes": "Self-consistency, no reference used to pick the answer; thinking off, T 0.6. vLLM 0.36 nightly on one RTX 5090 (Vast), weights TechPrototyper/Qwen4-35B-A3B-NVFP4-W4A16-vllm, NVFP4 KV cache.",
+ "source": "gtb run (maintainer)",
+ "data_version": "0.4.1",
+ "paper_key": "Q4Vote",
+ "vs_baseline": {
+  "baseline": "Q4Greedy",
+  "gained": 57,
+  "lost": 21,
+  "mcnemar_p": 5.57e-05
+ },
+ "slug": "qwen4-35b-a3b-nvfp4-majority-vote-of-8-samples-8-192-tok"
+}

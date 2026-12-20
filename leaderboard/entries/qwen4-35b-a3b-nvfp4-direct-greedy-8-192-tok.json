@@ -1,0 +1,63 @@
+{
+ "name": "Qwen4-35B-A3B (NVFP4)",
+ "model": "Qwen/Qwen4-35B-A3B",
+ "agent": "direct",
+ "condition": "direct, greedy, 8,192 tok",
+ "max_tokens": "8,192",
+ "split": "holdout_v1",
+ "kind": "score",
+ "n": 338,
+ "correct": 163,
+ "pct": 48.2,
+ "ci95": [
+  42.9,
+  53.5
+ ],
+ "answered": 332,
+ "by_method": {
+  "pile_axial": [
+   30,
+   62
+  ],
+  "pile_group": [
+   17,
+   36
+  ],
+  "retaining_wall": [
+   34,
+   77
+  ],
+  "seepage": [
+   18,
+   41
+  ],
+  "shallow_bearing": [
+   27,
+   42
+  ],
+  "shallow_settlement": [
+   6,
+   37
+  ],
+  "slope_stability": [
+   31,
+   43
+  ]
+ },
+ "date": "2026-12-18",
+ "protocol": {
+  "temperature": 0.0,
+  "max_tokens": 8192,
+  "n_samples": 8,
+  "extra_body": {
+   "chat_template_kwargs": {
+    "enable_thinking": false
+   }
+  }
+ },
+ "notes": "Thinking off. vLLM 0.36 nightly on one RTX 5090 (Vast), weights TechPrototyper/Qwen4-35B-A3B-NVFP4-W4A16-vllm, NVFP4 KV cache. A check with the official BF16 weights gave 162/338 against 163/338 (38 and 39 discordant problems, McNemar p = 1), so the 4-bit weights do not change the score.",
+ "source": "gtb run (maintainer)",
+ "data_version": "0.4.1",
+ "paper_key": "Q4Greedy",
+ "slug": "qwen4-35b-a3b-nvfp4-direct-greedy-8-192-tok"
+}

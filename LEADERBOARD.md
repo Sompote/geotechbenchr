@@ -12,23 +12,27 @@ Release v0.4.1, split `holdout_v1` (338 problems). Accuracy is the share of prob
 | 4 | DeepSeek-V4.1-Flash | direct, API, default reasoning | 32,000 | 280/338 | **82.8** (78.5–86.5) | – | 84 | 83 | 78 | 93 | 98 | 65 | 81 |
 | 5 | Qwen3.8-27B | majority vote of 8 samples | 8,192 | 245/338 | **72.5** (67.5–77.0) | +46 / −7 (p < 0.001) | 77 | 75 | 69 | 85 | 69 | 46 | 84 |
 | 6 | Qwen3.8-27B + GRPO | majority vote of 8 samples | 8,192 | 243/338 | **71.9** (66.9–76.4) | +13 / −15 (p 0.85) | 74 | 69 | 68 | 90 | 69 | 51 | 81 |
-| 7 | Qwen3.8-27B | direct, greedy | 8,192 | 206/338 | **60.9** (55.7–66.0) | – | 68 | 67 | 60 | 73 | 60 | 30 | 65 |
-| 8 | Qwen3.8-27B + GRPO | direct, greedy | 8,192 | 199/338 | **58.9** (53.6–64.0) | +18 / −25 (p 0.36) | 69 | 72 | 57 | 63 | 45 | 30 | 70 |
-| 9 | Qwen3.8-27B + RFT | direct, greedy | 8,192 | 195/338 | **57.7** (52.4–62.8) | +22 / −33 (p 0.18) | 69 | 53 | 56 | 66 | 62 | 24 | 65 |
-| 10 | Qwen3.5-9B + GRPO | majority vote of 8 samples | 8,192 | 188/338 | **55.6** (50.3–60.8) | +26 / −24 (p 0.89) | 58 | 69 | 47 | 66 | 64 | 30 | 60 |
-| 11 | Qwen3.5-9B | majority vote of 8 samples | 8,192 | 186/338 | **55.0** (49.7–60.2) | +44 / −8 (p < 0.001) | 60 | 64 | 47 | 73 | 69 | 19 | 56 |
-| 12 | Qwen3.5-9B | direct, thinking mode (first sample, T 0.6) | 14,336 | 159/338 | **47.0** (41.8–52.4) | +41 / −32 (p 0.35) | 56 | 58 | 47 | 49 | 55 | 19 | 40 |
-| 13 | Qwen3.5-9B + distillation | majority vote of 8 samples, thinking mode | 14,336 | 159/338 | **47.0** (41.8–52.4) | +23 / −50 (p 0.002) | 56 | 56 | 48 | 46 | 60 | 11 | 44 |
-| 14 | Qwen3.5-9B | direct, greedy | 8,192 | 150/338 | **44.4** (39.2–49.7) | – | 47 | 53 | 39 | 56 | 57 | 11 | 49 |
-| 15 | Gemma-4-12B-it | majority vote of 8 samples | 8,192 | 146/338 | **43.2** (38.0–48.5) | +43 / −14 (p < 0.001) | 52 | 42 | 35 | 39 | 69 | 11 | 53 |
-| 16 | Qwen3.5-9B + GRPO | direct, greedy | 8,192 | 146/338 | **43.2** (38.0–48.5) | +28 / −32 (p 0.70) | 50 | 53 | 40 | 44 | 52 | 8 | 51 |
-| 17 | Qwen3.5-9B + RFT | direct, greedy | 8,192 | 143/338 | **42.3** (37.2–47.6) | +35 / −42 (p 0.49) | 48 | 50 | 31 | 49 | 55 | 16 | 51 |
-| 18 | Qwen3.5-9B | direct, greedy | 6,144 | 141/338 | **41.7** (36.6–47.0) | – | 45 | 50 | 34 | 51 | 48 | 19 | 49 |
-| 19 | Gemma-4-12B-it | direct, greedy | 8,192 | 117/338 | **34.6** (29.7–39.8) | – | 45 | 33 | 29 | 27 | 45 | 11 | 49 |
-| 20 | Qwen3.5-9B + distillation | direct, thinking mode (first sample, T 0.6) | 14,336 | 93/338 | **27.5** (23.0–32.5) | +15 / −81 (p < 0.001) | 42 | 36 | 18 | 32 | 33 | 5 | 26 |
-| 21 | Qwen3.8-27B + SFT | direct, greedy | 8,192 | 70/338 | **20.7** (16.7–25.3) | +8 / −144 (p < 0.001) | 24 | 31 | 13 | 27 | 29 | 3 | 23 |
-| 22 | Qwen3.5-9B + SFT | direct, greedy | 6,144 | 42/338 | **12.4** (9.3–16.4) | +5 / −104 (p < 0.001) | 16 | 19 | 3 | 20 | 17 | 3 | 16 |
+| 7 | Qwen4-35B-A3B (NVFP4) | direct, thinking mode (reasoning effort high, T 1.0) | 32,768 | 213/338 | **63.0** (57.8–68.0) | +78 / −28 (p < 0.001) | 60 | 50 | 65 | 80 | 86 | 35 | 60 |
+| 8 | Qwen3.8-27B | direct, greedy | 8,192 | 206/338 | **60.9** (55.7–66.0) | – | 68 | 67 | 60 | 73 | 60 | 30 | 65 |
+| 9 | Qwen3.8-27B + GRPO | direct, greedy | 8,192 | 199/338 | **58.9** (53.6–64.0) | +18 / −25 (p 0.36) | 69 | 72 | 57 | 63 | 45 | 30 | 70 |
+| 10 | Qwen4-35B-A3B (NVFP4) | majority vote of 8 samples | 8,192 | 199/338 | **58.9** (53.6–64.0) | +57 / −21 (p < 0.001) | 56 | 56 | 62 | 51 | 76 | 35 | 70 |
+| 11 | Qwen3.8-27B + RFT | direct, greedy | 8,192 | 195/338 | **57.7** (52.4–62.8) | +22 / −33 (p 0.18) | 69 | 53 | 56 | 66 | 62 | 24 | 65 |
+| 12 | Qwen3.5-9B + GRPO | majority vote of 8 samples | 8,192 | 188/338 | **55.6** (50.3–60.8) | +26 / −24 (p 0.89) | 58 | 69 | 47 | 66 | 64 | 30 | 60 |
+| 13 | Qwen3.5-9B | majority vote of 8 samples | 8,192 | 186/338 | **55.0** (49.7–60.2) | +44 / −8 (p < 0.001) | 60 | 64 | 47 | 73 | 69 | 19 | 56 |
+| 14 | Qwen4-35B-A3B (NVFP4) | direct, greedy | 8,192 | 163/338 | **48.2** (42.9–53.5) | – | 48 | 47 | 44 | 44 | 64 | 16 | 72 |
+| 15 | Qwen3.5-9B | direct, thinking mode (first sample, T 0.6) | 14,336 | 159/338 | **47.0** (41.8–52.4) | +41 / −32 (p 0.35) | 56 | 58 | 47 | 49 | 55 | 19 | 40 |
+| 16 | Qwen3.5-9B + distillation | majority vote of 8 samples, thinking mode | 14,336 | 159/338 | **47.0** (41.8–52.4) | +23 / −50 (p 0.002) | 56 | 56 | 48 | 46 | 60 | 11 | 44 |
+| 17 | Qwen3.5-9B | direct, greedy | 8,192 | 150/338 | **44.4** (39.2–49.7) | – | 47 | 53 | 39 | 56 | 57 | 11 | 49 |
+| 18 | Gemma-4-12B-it | majority vote of 8 samples | 8,192 | 146/338 | **43.2** (38.0–48.5) | +43 / −14 (p < 0.001) | 52 | 42 | 35 | 39 | 69 | 11 | 53 |
+| 19 | Qwen3.5-9B + GRPO | direct, greedy | 8,192 | 146/338 | **43.2** (38.0–48.5) | +28 / −32 (p 0.70) | 50 | 53 | 40 | 44 | 52 | 8 | 51 |
+| 20 | Qwen3.5-9B + RFT | direct, greedy | 8,192 | 143/338 | **42.3** (37.2–47.6) | +35 / −42 (p 0.49) | 48 | 50 | 31 | 49 | 55 | 16 | 51 |
+| 21 | Qwen3.5-9B | direct, greedy | 6,144 | 141/338 | **41.7** (36.6–47.0) | – | 45 | 50 | 34 | 51 | 48 | 19 | 49 |
+| 22 | Gemma-4-12B-it | direct, greedy | 8,192 | 117/338 | **34.6** (29.7–39.8) | – | 45 | 33 | 29 | 27 | 45 | 11 | 49 |
+| 23 | Qwen3.5-9B + distillation | direct, thinking mode (first sample, T 0.6) | 14,336 | 93/338 | **27.5** (23.0–32.5) | +15 / −81 (p < 0.001) | 42 | 36 | 18 | 32 | 33 | 5 | 26 |
+| 24 | Qwen3.8-27B + SFT | direct, greedy | 8,192 | 70/338 | **20.7** (16.7–25.3) | +8 / −144 (p < 0.001) | 24 | 31 | 13 | 27 | 29 | 3 | 23 |
+| 25 | Qwen3.5-9B + SFT | direct, greedy | 6,144 | 42/338 | **12.4** (9.3–16.4) | +5 / −104 (p < 0.001) | 16 | 19 | 3 | 20 | 17 | 3 | 16 |
 | – | Qwen3.8-27B | pass@8 (any of 8 samples right) *(oracle)* | 8,192 | 273/338 | **80.8** (76.2–84.6) | – | 84 | 75 | 77 | 100 | 86 | 57 | 86 |
+| – | Qwen4-35B-A3B (NVFP4) | pass@8 (any of 8 samples right) *(oracle)* | 8,192 | 255/338 | **75.4** (70.6–79.7) | – | 68 | 72 | 75 | 78 | 90 | 54 | 91 |
 | – | Qwen3.5-9B | pass@8 (any of 8 samples right) *(oracle)* | 8,192 | 221/338 | **65.4** (60.2–70.3) | – | 61 | 72 | 61 | 76 | 88 | 38 | 65 |
 | – | Gemma-4-12B-it | pass@8 (any of 8 samples right) *(oracle)* | 8,192 | 198/338 | **58.6** (53.3–63.7) | – | 63 | 64 | 49 | 73 | 79 | 22 | 63 |
 
@@ -40,11 +44,14 @@ Release v0.4.1, split `holdout_v1` (338 problems). Accuracy is the share of prob
 - **DeepSeek-V4.1-Flash** (direct, API, default reasoning, 32,000 tok): OpenRouter, no tools; run with this harness (gtb run).
 - **Qwen3.8-27B** (majority vote of 8 samples, 8,192 tok): Self-consistency, no reference used to pick the answer. A100 80 GB, bf16. Baseline: Qwen3.8-27B, direct, greedy, 8,192 tok.
 - **Qwen3.8-27B + GRPO** (majority vote of 8 samples, 8,192 tok): GRPO pilot, 50 steps, tolerance reward. Baseline: Qwen3.8-27B, majority vote of 8 samples, 8,192 tok.
+- **Qwen4-35B-A3B (NVFP4)** (direct, thinking mode (reasoning effort high, T 1.0), 32,768 tok): Thinking on, top-p 0.95, top-k 20, one sample. vLLM 0.36 nightly on one RTX 5090 (Vast), weights TechPrototyper/Qwen4-35B-A3B-NVFP4-W4A16-vllm, NVFP4 KV cache. 84 of 338 replies hit the 32,768-token cap before the answer block and score zero; 83.9 % of the answered problems are right. Baseline: Qwen4-35B-A3B (NVFP4), direct, greedy, 8,192 tok.
 - **Qwen3.8-27B** (direct, greedy, 8,192 tok): No fine-tuning. A100 80 GB, bf16.
 - **Qwen3.8-27B + GRPO** (direct, greedy, 8,192 tok): GRPO pilot, 50 steps, tolerance reward. Baseline: Qwen3.8-27B, direct, greedy, 8,192 tok.
+- **Qwen4-35B-A3B (NVFP4)** (majority vote of 8 samples, 8,192 tok): Self-consistency, no reference used to pick the answer; thinking off, T 0.6. vLLM 0.36 nightly on one RTX 5090 (Vast), weights TechPrototyper/Qwen4-35B-A3B-NVFP4-W4A16-vllm, NVFP4 KV cache. Baseline: Qwen4-35B-A3B (NVFP4), direct, greedy, 8,192 tok.
 - **Qwen3.8-27B + RFT** (direct, greedy, 8,192 tok): QLoRA on the model's own correct train-split solutions (rejection-sampling fine-tuning). Baseline: Qwen3.8-27B, direct, greedy, 8,192 tok.
 - **Qwen3.5-9B + GRPO** (majority vote of 8 samples, 8,192 tok): GRPO pilot, 50 steps, tolerance reward. Baseline: Qwen3.5-9B, majority vote of 8 samples, 8,192 tok.
 - **Qwen3.5-9B** (majority vote of 8 samples, 8,192 tok): Self-consistency, no reference used to pick the answer. RTX 5090. Baseline: Qwen3.5-9B, direct, greedy, 8,192 tok.
+- **Qwen4-35B-A3B (NVFP4)** (direct, greedy, 8,192 tok): Thinking off. vLLM 0.36 nightly on one RTX 5090 (Vast), weights TechPrototyper/Qwen4-35B-A3B-NVFP4-W4A16-vllm, NVFP4 KV cache. A check with the official BF16 weights gave 162/338 against 163/338 (38 and 39 discordant problems, McNemar p = 1), so the 4-bit weights do not change the score.
 - **Qwen3.5-9B** (direct, thinking mode (first sample, T 0.6), 14,336 tok): Thinking mode on. Baseline: Qwen3.5-9B, direct, greedy, 8,192 tok.
 - **Qwen3.5-9B + distillation** (majority vote of 8 samples, thinking mode, 14,336 tok): QLoRA on DeepSeek-V4.1-Flash reasoning traces (668 examples); thinking mode. Baseline: Qwen3.5-9B, majority vote of 8 samples, 8,192 tok.
 - **Qwen3.5-9B** (direct, greedy, 8,192 tok): Reference row for the 9B fine-tuning comparisons.
@@ -57,5 +64,6 @@ Release v0.4.1, split `holdout_v1` (338 problems). Accuracy is the share of prob
 - **Qwen3.8-27B + SFT** (direct, greedy, 8,192 tok): QLoRA on verified Claude Opus 5.5 solutions (answer-first summaries). Baseline: Qwen3.8-27B, direct, greedy, 8,192 tok.
 - **Qwen3.5-9B + SFT** (direct, greedy, 6,144 tok): QLoRA on 1,155 verified Claude Opus 5.5 solutions (answer-first summaries). Baseline: Qwen3.5-9B, direct, greedy, 6,144 tok.
 - **Qwen3.8-27B** (pass@8 (any of 8 samples right), 8,192 tok): Upper bound, not a deployable score.
+- **Qwen4-35B-A3B (NVFP4)** (pass@8 (any of 8 samples right), 8,192 tok): Upper bound, not a deployable score.
 - **Qwen3.5-9B** (pass@8 (any of 8 samples right), 8,192 tok): Upper bound, not a deployable score.
 - **Gemma-4-12B-it** (pass@8 (any of 8 samples right), 8,192 tok): Upper bound, not a deployable score.

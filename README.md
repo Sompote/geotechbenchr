@@ -8,14 +8,16 @@ pile groups, retaining walls, seepage, shallow bearing capacity, settlement and 
 stability) and grades every reported number against a reference value within a stated
 tolerance, so a score means "the engineering answer was right", not "the text looked
 plausible". This repository packages the public tier (1,018 problems, 2,227 graded
-quantities) of release v0.4.1, the release used in the accompanying paper, and a Python\nharness in the spirit of Terminal-Bench: one command runs any model,
+quantities) of release v0.4.1, the release used in the accompanying paper, and a Python
+harness in the spirit of Terminal-Bench: one command runs any model,
 through an API, a local server or Claude Code on your own computer, and writes a run folder
 you can score, compare and submit to the leaderboard. Nothing needs Docker, although a Docker
 image is provided for running untrusted model code.
 
 | | |
 |---|---|
-| Problems | 1,018 (public tier of GeoTechBench v0.4.1), 2,227 graded quantities |\n| Leaderboard | 22 conditions from the paper (4 frontier systems, 3 open models with voting and fine-tuning), all on the 338 holdout problems |
+| Problems | 1,018 (public tier of GeoTechBench v0.4.1), 2,227 graded quantities |
+| Leaderboard | 22 conditions from the paper (4 frontier systems, 3 open models with voting and fine-tuning), 3 later Qwen4-35B-A3B runs and 1 community row, all on the 338 holdout problems |
 | Default test set | `holdout_v1`: 338 problems from templates and sources kept out of `train_v1` (680) |
 | Grading | each quantity within its tolerance (mostly 0.5–2 %); verdicts exact; an item counts only if **all** pass |
 | Providers | Anthropic API, any OpenAI-compatible server (OpenAI, vLLM, OpenRouter, DeepSeek, Ollama), Claude Code CLI, offline dummies |
@@ -28,6 +30,8 @@ Every row covers all 338 holdout problems of release v0.4.1. The rows marked *pa
 results of the accompanying paper, *Small language models for geotechnical design calculations: a
 benchmark study of fine-tuning, majority voting and hybrid routing*, and `tools/import_paper.py --check`
 rebuilds them from the paper's result files and fails unless each count matches the paper's table.
+Rows marked *maintainer run* are later `gtb run` results by the benchmark maintainer, added with
+`tools/import_runs.py`, and like the paper rows they have per-problem results in the repository.
 Rows contributed by other users name the contributor's GitHub account in the Source column, and
 they are listed as reported until a per-item result file is submitted.
 
@@ -40,33 +44,41 @@ they are listed as reported until a per-item result file is submitted.
 | 5 | DeepSeek-V4.1-Flash | direct, API, default reasoning | 32,000 | 280/338 | **82.8** (78.5–86.5) | – | paper |
 | 6 | Qwen3.8-27B | majority vote of 8 samples | 8,192 | 245/338 | **72.5** (67.5–77.0) | +46 / −7 vs greedy (p < 0.001) | paper |
 | 7 | Qwen3.8-27B + GRPO | majority vote of 8 samples | 8,192 | 243/338 | **71.9** (66.9–76.4) | +13 / −15 vs base vote (p 0.85) | paper |
-| 8 | Qwen3.8-27B | direct, greedy | 8,192 | 206/338 | **60.9** (55.7–66.0) | – | paper |
-| 9 | Qwen3.8-27B + GRPO | direct, greedy | 8,192 | 199/338 | **58.9** (53.6–64.0) | +18 / −25 (p 0.36) | paper |
-| 10 | Qwen3.8-27B + RFT | direct, greedy | 8,192 | 195/338 | **57.7** (52.4–62.8) | +22 / −33 (p 0.18) | paper |
-| 11 | Qwen3.5-9B + GRPO | majority vote of 8 samples | 8,192 | 188/338 | **55.6** (50.3–60.8) | +26 / −24 vs base vote (p 0.89) | paper |
-| 12 | Qwen3.5-9B | majority vote of 8 samples | 8,192 | 186/338 | **55.0** (49.7–60.2) | +44 / −8 vs greedy (p < 0.001) | paper |
-| 13 | Qwen3.5-9B | direct, thinking mode | 14,336 | 159/338 | **47.0** (41.8–52.4) | +41 / −32 vs greedy (p 0.35) | paper |
-| 14 | Qwen3.5-9B + distillation | majority vote of 8, thinking mode | 14,336 | 159/338 | **47.0** (41.8–52.4) | +23 / −50 vs base vote (p 0.002) | paper |
-| 15 | Qwen3.5-9B | direct, greedy | 8,192 | 150/338 | **44.4** (39.2–49.7) | – | paper |
-| 16 | Gemma-4-12B-it | majority vote of 8 samples | 8,192 | 146/338 | **43.2** (38.0–48.5) | +43 / −14 vs greedy (p < 0.001) | paper |
-| 17 | Qwen3.5-9B + GRPO | direct, greedy | 8,192 | 146/338 | **43.2** (38.0–48.5) | +28 / −32 (p 0.70) | paper |
-| 18 | Qwen3.5-9B + RFT | direct, greedy | 8,192 | 143/338 | **42.3** (37.2–47.6) | +35 / −42 (p 0.49) | paper |
-| 19 | Qwen3.5-9B | direct, greedy | 6,144 | 141/338 | **41.7** (36.6–47.0) | – | paper |
-| 20 | Gemma-4-12B-it | direct, greedy | 8,192 | 117/338 | **34.6** (29.7–39.8) | – | paper |
-| 21 | Qwen3.5-9B + distillation | direct, thinking mode | 14,336 | 93/338 | **27.5** (23.0–32.5) | +15 / −81 vs base thinking (p < 0.001) | paper |
-| 22 | Qwen3.8-27B + SFT | direct, greedy | 8,192 | 70/338 | **20.7** (16.7–25.3) | +8 / −144 (p < 0.001) | paper |
-| 23 | Qwen3.5-9B + SFT | direct, greedy | 6,144 | 42/338 | **12.4** (9.3–16.4) | +5 / −104 vs 6,144-token base (p < 0.001) | paper |
+| 8 | Qwen4-35B-A3B (NVFP4) | direct, thinking mode (effort high, T 1.0) | 32,768 | 213/338 | **63.0** (57.8–68.0) | +78 / −28 vs greedy (p < 0.001) | maintainer run |
+| 9 | Qwen3.8-27B | direct, greedy | 8,192 | 206/338 | **60.9** (55.7–66.0) | – | paper |
+| 10 | Qwen3.8-27B + GRPO | direct, greedy | 8,192 | 199/338 | **58.9** (53.6–64.0) | +18 / −25 (p 0.36) | paper |
+| 11 | Qwen4-35B-A3B (NVFP4) | majority vote of 8 samples | 8,192 | 199/338 | **58.9** (53.6–64.0) | +57 / −21 vs greedy (p < 0.001) | maintainer run |
+| 12 | Qwen3.8-27B + RFT | direct, greedy | 8,192 | 195/338 | **57.7** (52.4–62.8) | +22 / −33 (p 0.18) | paper |
+| 13 | Qwen3.5-9B + GRPO | majority vote of 8 samples | 8,192 | 188/338 | **55.6** (50.3–60.8) | +26 / −24 vs base vote (p 0.89) | paper |
+| 14 | Qwen3.5-9B | majority vote of 8 samples | 8,192 | 186/338 | **55.0** (49.7–60.2) | +44 / −8 vs greedy (p < 0.001) | paper |
+| 15 | Qwen4-35B-A3B (NVFP4) | direct, greedy | 8,192 | 163/338 | **48.2** (42.9–53.5) | – | maintainer run |
+| 16 | Qwen3.5-9B | direct, thinking mode | 14,336 | 159/338 | **47.0** (41.8–52.4) | +41 / −32 vs greedy (p 0.35) | paper |
+| 17 | Qwen3.5-9B + distillation | majority vote of 8, thinking mode | 14,336 | 159/338 | **47.0** (41.8–52.4) | +23 / −50 vs base vote (p 0.002) | paper |
+| 18 | Qwen3.5-9B | direct, greedy | 8,192 | 150/338 | **44.4** (39.2–49.7) | – | paper |
+| 19 | Gemma-4-12B-it | majority vote of 8 samples | 8,192 | 146/338 | **43.2** (38.0–48.5) | +43 / −14 vs greedy (p < 0.001) | paper |
+| 20 | Qwen3.5-9B + GRPO | direct, greedy | 8,192 | 146/338 | **43.2** (38.0–48.5) | +28 / −32 (p 0.70) | paper |
+| 21 | Qwen3.5-9B + RFT | direct, greedy | 8,192 | 143/338 | **42.3** (37.2–47.6) | +35 / −42 (p 0.49) | paper |
+| 22 | Qwen3.5-9B | direct, greedy | 6,144 | 141/338 | **41.7** (36.6–47.0) | – | paper |
+| 23 | Gemma-4-12B-it | direct, greedy | 8,192 | 117/338 | **34.6** (29.7–39.8) | – | paper |
+| 24 | Qwen3.5-9B + distillation | direct, thinking mode | 14,336 | 93/338 | **27.5** (23.0–32.5) | +15 / −81 vs base thinking (p < 0.001) | paper |
+| 25 | Qwen3.8-27B + SFT | direct, greedy | 8,192 | 70/338 | **20.7** (16.7–25.3) | +8 / −144 (p < 0.001) | paper |
+| 26 | Qwen3.5-9B + SFT | direct, greedy | 6,144 | 42/338 | **12.4** (9.3–16.4) | +5 / −104 vs 6,144-token base (p < 0.001) | paper |
 
 **vs baseline** counts the problems a row solves that its baseline does not (+) and the reverse
 (−), with the exact McNemar p-value. Unless stated, the baseline is the same model, greedy, at the
 same output budget. Two results lead the table. Majority voting over 8 samples, which picks an
-answer without using the reference, raises every open model (+11.6 points for the 27B, +10.6 for
-the 9B and +8.6 for Gemma, all p < 0.001). In contrast, no fine-tuning method (RFT, GRPO, SFT on
+answer without using the reference, raises every open model (+11.6 points for the 27B, +10.7 for
+Qwen4-35B-A3B, +10.6 for the 9B and +8.6 for Gemma, all p < 0.001). In contrast, no fine-tuning method (RFT, GRPO, SFT on
 Claude Opus solutions, distillation of DeepSeek reasoning) gives a significant gain at either model
 size, and supervised fine-tuning on short, answer-first solutions makes both models much worse.
 The pass@8 upper bound, where a problem counts when any of the 8 samples is right, is 80.8 % for
-the 27B, 65.4 % for the 9B and 58.6 % for Gemma, so a better way of choosing among samples still
-has room to gain.
+the 27B, 75.4 % for Qwen4-35B-A3B, 65.4 % for the 9B and 58.6 % for Gemma, so a better way of
+choosing among samples still has room to gain. Qwen4-35B-A3B, a mixture-of-experts model with
+about 3B active parameters, trails the dense Qwen3.8-27B under both matched protocols (greedy 22
+against 65 problems, vote 23 against 69, both p < 0.001), whereas thinking mode lifts it by 14.8
+points over its greedy score (+78 / −28, p < 0.001) even though 84 of its 338 replies hit the
+32,768-token cap. Its rows use 4-bit NVFP4 weights, and a greedy check with the official BF16
+weights gave 162/338 against 163/338 (p = 1), so the quantisation does not explain the gap.
 
 § **Row 4 is a community row and is not verified.** It was reported by
 [@nextgenerationlabs](https://github.com/nextgenerationlabs) in issue

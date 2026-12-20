@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoTechBench: geotechnical design calculations for language models</title>
+<meta name="description" content="GeoTechBench grades language models on 1,018 geotechnical design problems, number by number against reference values. Leaderboard, harness and Harbor tasks.">
+<meta property="og:title" content="GeoTechBench">
+<meta property="og:description" content="Graded geotechnical design calculations for language models: leaderboard, harness and Harbor tasks.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#leaderboard">Skip to the leaderboard</a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="#" aria-label="GeoTechBench home">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="13" width="24" height="5" rx="1"/><path d="M2 22h28M2 26h28" /></svg>
+      GeoTechBench
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#problems">Problems</a>
+      <a href="#run">Run it</a>
+      <a href="#cite">Cite</a>
+      <a class="nav__gh" href="https://github.com/Sompote/geotechbenchr">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        GitHub
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="hero__text">
+      <p class="eyebrow">Release v0.4.1 &middot; public tier</p>
+      <h1>Is the engineering number right?</h1>
+      <p class="lede">GeoTechBench asks a language model to solve geotechnical design problems and grades every number it reports against a reference value within a stated tolerance, so a score means the design answer was correct, not that the text looked plausible.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="#leaderboard">See the leaderboard</a>
+        <a class="btn" href="#run">Run a model</a>
+      </div>
+    </div>
+    <figure class="hero__fig" aria-label="Strip footing with its bearing failure surface">
+      <svg viewBox="0 0 420 300" role="img" aria-labelledby="figt">
+        <title id="figt">A strip footing of width B at depth Df, with the elastic wedge, the radial log-spiral zones and the passive zones of a general shear bearing failure</title>
+        <g class="fig-ground">
+          <path d="M0 120H420"/>
+          <path class="hatch" d="M0 120l-10 10M20 120l-10 10M40 120l-10 10M60 120l-10 10M80 120l-10 10M100 120l-10 10M300 120l-10 10M320 120l-10 10M340 120l-10 10M360 120l-10 10M380 120l-10 10M400 120l-10 10M420 120l-10 10"/>
+        </g>
+        <path class="fig-wt" d="M120 160H300"/>
+        <path class="fig-wt-mark" d="M286 150l6 10 6-10z"/>
+        <g class="fig-failure">
+          <path d="M160 160L210 205L260 160"/>
+          <path d="M210 205C178 205 140 202 120 186L94 160"/>
+          <path d="M210 205C242 205 280 202 300 186L326 160"/>
+          <path class="dash" d="M160 160L120 186M260 160L300 186"/>
+          <path class="dash" d="M94 160H160M260 160H326"/>
+        </g>
+        <rect class="fig-footing" x="160" y="146" width="100" height="14"/>
+        <rect class="fig-column" x="200" y="62" width="20" height="84"/>
+        <g class="fig-load"><path d="M210 18V54"/><path d="M203 46l7 10 7-10"/></g>
+        <g class="fig-dim">
+          <path d="M160 164V236M260 164V236" class="ext"/>
+          <path d="M160 230H260M156 234l8-8M256 234l8-8"/>
+          <text x="210" y="250">B</text>
+          <path d="M140 120V160M135 120h10M135 160h10"/>
+          <text x="128" y="144">D<tspan dy="3" font-size="9">f</tspan></text>
+        </g>
+        <text class="fig-q" x="224" y="34">Q</text>
+        <text class="fig-cap" x="0" y="294">q<tspan dy="3" font-size="10">ult</tspan><tspan dy="-3"> graded within &plusmn;0.5 %</tspan></text>
+      </svg>
+    </figure>
+    <dl class="stats" id="stats">
+      <div class="stat stat--lead"><dt>Problems</dt><dd data-k="n_items">1,018</dd></div>
+      <div class="stat"><dt>Graded quantities</dt><dd data-k="n_quantities">2,227</dd></div>
+      <div class="stat"><dt>Holdout test set</dt><dd data-k="n_holdout">338</dd></div>
+      <div class="stat"><dt>Design methods</dt><dd>7</dd></div>
+    </dl>
+  </section>
+
+  <section class="lb" id="leaderboard" aria-labelledby="lb-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="lb-h">Leaderboard</h2>
+        <p>Release v0.4.1, split <code>holdout_v1</code>, all 338 problems. A problem counts only when <strong>every</strong> graded quantity is inside its tolerance. Rows marked <em>paper</em> are rebuilt from the paper's result files, and rows marked <em>maintainer run</em> are later runs of the same harness, so both have per-problem results in the repository. A contributed row names its GitHub account and is listed as reported.</p>
+      </div>
+
+      <div class="lb__tools" role="group" aria-label="Filter rows">
+        <div class="seg" role="radiogroup" aria-label="Protocol">
+          <button type="button" role="radio" aria-checked="true" data-f="all">All</button>
+          <button type="button" role="radio" aria-checked="false" data-f="agent">Agent with tools</button>
+          <button type="button" role="radio" aria-checked="false" data-f="direct">Direct</button>
+          <button type="button" role="radio" aria-checked="false" data-f="vote">Majority vote</button>
+        </div>
+        <label class="check"><input type="checkbox" id="show-oracle"> Show pass@8 upper bounds</label>
+      </div>
+
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Leaderboard table, scrolls sideways">
+        <table class="lb__table">
+          <thead>
+            <tr>
+              <th scope="col" class="num">#</th>
+              <th scope="col" class="sticky">Model</th>
+              <th scope="col">Condition</th>
+              <th scope="col" class="num">Max<br>tokens</th>
+              <th scope="col" class="num">Correct</th>
+              <th scope="col" class="acc-h">Accuracy, % <span class="sub">(95 % CI)</span></th>
+              <th scope="col" class="m" title="Pile axial capacity">Pile ax.</th>
+              <th scope="col" class="m" title="Pile groups">Pile grp</th>
+              <th scope="col" class="m" title="Retaining walls">Ret. wall</th>
+              <th scope="col" class="m" title="Seepage">Seep&shy;age</th>
+              <th scope="col" class="m" title="Shallow bearing capacity">Bear&shy;ing</th>
+              <th scope="col" class="m" title="Shallow foundation settlement">Settle&shy;ment</th>
+              <th scope="col" class="m" title="Slope stability">Slope</th>
+              <th scope="col">Source</th>
+            </tr>
+          </thead>
+          <tbody id="lb-body">
+            <tr><td colspan="14" class="empty">Loading the leaderboard&hellip;</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="lb__foot">Method columns give accuracy in % for each design method. Select a row to read how it was run. Compare open-model rows only at the same output budget, because a reply cut off before its answer block scores zero. The agent rows ran each problem as a single agent with calculation tools over MCP, which is a different protocol from the direct and vote rows.</p>
+    </div>
+  </section>
+
+  <section class="problems wrap" id="problems" aria-labelledby="pr-h">
+    <div class="problems__intro">
+      <h2 id="pr-h">What the problems ask</h2>
+      <p>The public tier holds 1,018 problems in seven design methods. 316 are adapted from worked examples in US government manuals (FHWA, USACE, NAVFAC), and the rest come from hand-written and templated problems with distractors, US and SI units, and verdicts such as "is the footing adequate". The holdout split keeps whole templates and source examples out of training, so <code>train_v1</code> (680) and <code>holdout_v1</code> (338) share none.</p>
+      <h3 class="small-h">Holdout problems per method</h3>
+      <ul class="bars" id="method-bars" aria-label="Holdout problems per method"></ul>
+    </div>
+
+    <article class="sample" aria-labelledby="ex-h">
+      <div class="sample__head">
+        <h3 id="ex-h">A training-split problem</h3>
+        <span class="tag">GT-002 &middot; shallow bearing &middot; train_v1</span>
+      </div>
+      <p class="sample__q">Determine the ultimate bearing capacity for a rigid strip footing with a rough base having a width B<sub>f</sub> = 6 ft and founded at a depth D<sub>f</sub> = 5 ft. Assume that the footing is concentrically loaded and that the total unit weight below the base of the footing is equal to the total unit weight above it, &gamma; = &gamma;<sub>a</sub> = 125 pcf. The soil has a friction angle &phi; = 20&deg; and a cohesion c = 500 psf. Assume a general shear condition and that the groundwater table is at the base of the footing, so the effective unit weight (&gamma;<sub>w</sub> = 62.4 pcf) is used in the weight term. Determine q<sub>ult</sub> in psf, using N<sub>c</sub> = 14.8, N<sub>q</sub> = 6.4 and N<sub>&gamma;</sub> = 5.4.</p>
+      <p class="sample__src">Source: FHWA NHI-06-089 (2006), Example 8-1, p. 8-21 (public domain, US government).</p>
+      <div class="sample__ans">
+        <button type="button" class="btn btn--small" id="reveal" aria-expanded="false" aria-controls="answer">Show the graded answer</button>
+        <div id="answer" class="answer" hidden>
+          <dl>
+            <div><dt>Quantity</dt><dd><code>q_ult_psf</code></dd></div>
+            <div><dt>Reference</dt><dd class="mono">12,414 psf</dd></div>
+            <div><dt>Tolerance</dt><dd class="mono">&plusmn;0.5 % (12,352 to 12,476)</dd></div>
+          </dl>
+          <p>The model returns its answers in a JSON block. Here a value of 12,430 passes and 12,600 fails, and a multi-part problem passes only if every part does.</p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="run" id="run" aria-labelledby="run-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="run-h">Run a model</h2>
+        <p>Two ways in, on the same items and the same grading rules. The <code>gtb</code> harness needs only Python 3.9, and the Harbor tasks run each problem in its own container for agents that need a shell.</p>
+      </div>
+      <div class="run__grid">
+        <div class="code-card">
+          <div class="code-card__head">
+            <h3>gtb harness</h3>
+            <button type="button" class="copy" data-copy="c1" aria-label="Copy the gtb commands">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span>
+            </button>
+          </div>
+<pre id="c1"><code>git clone https://github.com/Sompote/geotechbenchr.git
+cd geotechbenchr &amp;&amp; pip install -e ".[all]"
+
+# any OpenAI-compatible server, e.g. vLLM
+gtb run --model openai/qwen27 \
+        --base-url http://localhost:8000/v1
+
+# Claude through the API, 8 problems at once
+gtb run --model anthropic/claude-opus-5-5 --n-concurrent 8
+
+# tool loop with a Python interpreter
+gtb run --model openai/qwen27 --agent python</code></pre>
+        </div>
+        <div class="code-card">
+          <div class="code-card__head">
+            <h3>Harbor tasks</h3>
+            <button type="button" class="copy" data-copy="c2" aria-label="Copy the Harbor commands">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span>
+            </button>
+          </div>
+<pre id="c2"><code>uv tool install harbor
+cd geotechbenchr/harbor
+
+# setup check: oracle 1.000, no-op 0.000
+harbor run -p datasets/holdout_v1 -a oracle -l 10
+
+# a real agent on the test split
+harbor run -p datasets/holdout_v1 -a claude-code \
+           -m anthropic/claude-opus-5-5 -n 8</code></pre>
+        </div>
+      </div>
+      <ol class="steps">
+        <li><strong>Train on <code>train_v1</code>, score on <code>holdout_v1</code>.</strong> The two splits share no template or source example, so a holdout score after training on train_v1 is a fair test.</li>
+        <li><strong>Keep one configuration per run.</strong> A run folder holds <code>items.jsonl</code>, <code>summary.json</code> and <code>config.json</code>, and <code>gtb compare</code> pairs it with any row above problem by problem.</li>
+        <li><strong>Submit through an issue.</strong> Open an issue with the run folder, and the row is added with your GitHub account as its source.</li>
+      </ol>
+      <p class="run__more"><a href="https://github.com/Sompote/geotechbenchr/issues/new">Submit a result</a> <span aria-hidden="true">&middot;</span> <a href="https://github.com/Sompote/geotechbenchr/blob/main/docs/METHODOLOGY.md">Methodology</a> <span aria-hidden="true">&middot;</span> <a href="https://github.com/Sompote/geotechbenchr/blob/main/LEADERBOARD.md">Full leaderboard notes</a></p>
+    </div>
+  </section>
+
+  <section class="cite wrap" id="cite" aria-labelledby="cite-h">
+    <div class="cite__notice">
+      <h2 id="cite-h">Data and citation</h2>
+      <p>The items are release v0.4.1 of the <a href="https://github.com/tipokkitkobsin/geotechbench-v0.4-public">GeoTechBench public tier</a>, included unchanged. The harness is MIT-licensed, but that licence does not cover the items. 316 items adapted from US government publications are public domain and cite their source example, whereas the remaining 702 carry no licence statement and their rights stay with the benchmark author.</p>
+      <p>Use the items to evaluate models. Do not train on <code>holdout_v1</code> and then report a <code>holdout_v1</code> score, and contact the benchmark author before redistributing the items elsewhere. A 368-item sealed tier is held back by the author and is not public.</p>
+    </div>
+    <div class="code-card code-card--cite">
+      <div class="code-card__head">
+        <h3>BibTeX</h3>
+        <button type="button" class="copy" data-copy="c3" aria-label="Copy the BibTeX entry">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span>
+        </button>
+      </div>
+<pre id="c3"><code>@software{youwai2026geotechbench,
+  author  = {Youwai, Sompote},
+  title   = {GeoTechBench: evaluation harness and
+             leaderboard for geotechnical design
+             calculations},
+  version = {0.4.1},
+  year    = {2026},
+  url     = {https://github.com/Sompote/geotechbenchr}
+}</code></pre>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p>GeoTechBench &middot; AI Research Group, King Mongkut's University of Technology Thonburi</p>
+    <p><a href="https://github.com/Sompote/geotechbenchr">Source on GitHub</a></p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

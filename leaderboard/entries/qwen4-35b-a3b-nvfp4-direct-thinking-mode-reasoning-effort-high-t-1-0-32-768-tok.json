@@ -1,0 +1,71 @@
+{
+ "name": "Qwen4-35B-A3B (NVFP4)",
+ "model": "Qwen/Qwen4-35B-A3B",
+ "agent": "direct",
+ "condition": "direct, thinking mode (reasoning effort high, T 1.0), 32,768 tok",
+ "max_tokens": "32,768",
+ "split": "holdout_v1",
+ "kind": "score",
+ "n": 338,
+ "correct": 213,
+ "pct": 63.0,
+ "ci95": [
+  57.8,
+  68.0
+ ],
+ "answered": 254,
+ "by_method": {
+  "pile_axial": [
+   37,
+   62
+  ],
+  "pile_group": [
+   18,
+   36
+  ],
+  "retaining_wall": [
+   50,
+   77
+  ],
+  "seepage": [
+   33,
+   41
+  ],
+  "shallow_bearing": [
+   36,
+   42
+  ],
+  "shallow_settlement": [
+   13,
+   37
+  ],
+  "slope_stability": [
+   26,
+   43
+  ]
+ },
+ "date": "2026-12-18",
+ "protocol": {
+  "temperature": 1.0,
+  "max_tokens": 32768,
+  "n_samples": 8,
+  "extra_body": {
+   "chat_template_kwargs": {
+    "reasoning_effort": "high"
+   },
+   "top_p": 0.95,
+   "top_k": 20
+  }
+ },
+ "notes": "Thinking on, top-p 0.95, top-k 20, one sample. vLLM 0.36 nightly on one RTX 5090 (Vast), weights TechPrototyper/Qwen4-35B-A3B-NVFP4-W4A16-vllm, NVFP4 KV cache. 84 of 338 replies hit the 32,768-token cap before the answer block and score zero; 83.9 % of the answered problems are right.",
+ "source": "gtb run (maintainer)",
+ "data_version": "0.4.1",
+ "paper_key": "Q4Think",
+ "vs_baseline": {
+  "baseline": "Q4Greedy",
+  "gained": 78,
+  "lost": 28,
+  "mcnemar_p": 1.25e-06
+ },
+ "slug": "qwen4-35b-a3b-nvfp4-direct-thinking-mode-reasoning-effort-high-t-1-0-32-768-tok"
+}

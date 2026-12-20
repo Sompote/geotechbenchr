@@ -147,8 +147,10 @@ def main():
     ap.add_argument("--check", action="store_true", help="fail unless every row matches the paper's Table 7")
     args = ap.parse_args()
 
-    for p in list((LB / "entries").glob("*.json")) + list((LB / "items").glob("*.csv")):
-        p.unlink()
+    for p in (LB / "entries").glob("*.json"):  # paper rows only; rows from tools/import_runs.py stay
+        if json.loads(p.read_text()).get("source", "").startswith("paper"):
+            (LB / "items" / f"{p.stem}.csv").unlink(missing_ok=True)
+            p.unlink()
     P, ANS, bad = {}, {}, []
     for key, name, model, agent, cond, tok, fn, mode, base, kind, notes, paper in ROWS:
         if mode == "claude":

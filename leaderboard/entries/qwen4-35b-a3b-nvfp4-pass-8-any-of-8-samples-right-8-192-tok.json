@@ -1,0 +1,63 @@
+{
+ "name": "Qwen4-35B-A3B (NVFP4)",
+ "model": "Qwen/Qwen4-35B-A3B",
+ "agent": "vote",
+ "condition": "pass@8 (any of 8 samples right), 8,192 tok",
+ "max_tokens": "8,192",
+ "split": "holdout_v1",
+ "kind": "oracle",
+ "n": 338,
+ "correct": 255,
+ "pct": 75.4,
+ "ci95": [
+  70.6,
+  79.7
+ ],
+ "answered": 338,
+ "by_method": {
+  "pile_axial": [
+   42,
+   62
+  ],
+  "pile_group": [
+   26,
+   36
+  ],
+  "retaining_wall": [
+   58,
+   77
+  ],
+  "seepage": [
+   32,
+   41
+  ],
+  "shallow_bearing": [
+   38,
+   42
+  ],
+  "shallow_settlement": [
+   20,
+   37
+  ],
+  "slope_stability": [
+   39,
+   43
+  ]
+ },
+ "date": "2026-12-18",
+ "protocol": {
+  "temperature": 0.6,
+  "max_tokens": 8192,
+  "n_samples": 8,
+  "extra_body": {
+   "chat_template_kwargs": {
+    "enable_thinking": false
+   }
+  }
+ },
+ "notes": "Upper bound, not a deployable score.",
+ "source": "gtb run (maintainer)",
+ "data_version": "0.4.1",
+ "paper_key": "Q4VotePass8",
+ "slug": "qwen4-35b-a3b-nvfp4-pass-8-any-of-8-samples-right-8-192-tok"
+}
