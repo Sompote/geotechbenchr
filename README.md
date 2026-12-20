@@ -24,35 +24,38 @@ image is provided for running untrusted model code.
 
 ## Leaderboard (release v0.4.1, holdout_v1, 338 problems)
 
-These are the results of the accompanying paper, *Small language models for geotechnical design
-calculations: a benchmark study of fine-tuning, majority voting and hybrid routing*, which uses
-release v0.4.1 only. Every row covers all 338 holdout problems, and `tools/import_paper.py --check`
-rebuilds the rows from the paper's result files and fails unless each count matches the paper's table.
+Every row covers all 338 holdout problems of release v0.4.1. The rows marked *paper* are the
+results of the accompanying paper, *Small language models for geotechnical design calculations: a
+benchmark study of fine-tuning, majority voting and hybrid routing*, and `tools/import_paper.py --check`
+rebuilds them from the paper's result files and fails unless each count matches the paper's table.
+Rows contributed by other users name the contributor's GitHub account in the Source column, and
+they are listed as reported until a per-item result file is submitted.
 
-| # | Model | Condition | Max tokens | Correct | Accuracy, % (95 % CI) | vs baseline |
-|---:|---|---|---:|---:|---|---|
-| 1 | Claude Opus 5.5 | TellusHive agent + calculation tools (Claude Code) | CLI | 338/338 | **100.0** (98.9–100.0) | – |
-| 2 | GPT-6.2-sol | TellusHive agent + calculation tools (Codex) | CLI | 335/338 | **99.1** (97.4–99.7) | +11 / −0 vs GPT-6.1-terra |
-| 3 | GPT-6.1-terra | TellusHive agent + calculation tools (Codex) | CLI | 324/338 | **95.9** (93.2–97.5) | – |
-| 4 | DeepSeek-V4.1-Flash | direct, API, default reasoning | 32,000 | 280/338 | **82.8** (78.5–86.5) | – |
-| 5 | Qwen3.8-27B | majority vote of 8 samples | 8,192 | 245/338 | **72.5** (67.5–77.0) | +46 / −7 vs greedy (p < 0.001) |
-| 6 | Qwen3.8-27B + GRPO | majority vote of 8 samples | 8,192 | 243/338 | **71.9** (66.9–76.4) | +13 / −15 vs base vote (p 0.85) |
-| 7 | Qwen3.8-27B | direct, greedy | 8,192 | 206/338 | **60.9** (55.7–66.0) | – |
-| 8 | Qwen3.8-27B + GRPO | direct, greedy | 8,192 | 199/338 | **58.9** (53.6–64.0) | +18 / −25 (p 0.36) |
-| 9 | Qwen3.8-27B + RFT | direct, greedy | 8,192 | 195/338 | **57.7** (52.4–62.8) | +22 / −33 (p 0.18) |
-| 10 | Qwen3.5-9B + GRPO | majority vote of 8 samples | 8,192 | 188/338 | **55.6** (50.3–60.8) | +26 / −24 vs base vote (p 0.89) |
-| 11 | Qwen3.5-9B | majority vote of 8 samples | 8,192 | 186/338 | **55.0** (49.7–60.2) | +44 / −8 vs greedy (p < 0.001) |
-| 12 | Qwen3.5-9B | direct, thinking mode | 14,336 | 159/338 | **47.0** (41.8–52.4) | +41 / −32 vs greedy (p 0.35) |
-| 13 | Qwen3.5-9B + distillation | majority vote of 8, thinking mode | 14,336 | 159/338 | **47.0** (41.8–52.4) | +23 / −50 vs base vote (p 0.002) |
-| 14 | Qwen3.5-9B | direct, greedy | 8,192 | 150/338 | **44.4** (39.2–49.7) | – |
-| 15 | Gemma-4-12B-it | majority vote of 8 samples | 8,192 | 146/338 | **43.2** (38.0–48.5) | +43 / −14 vs greedy (p < 0.001) |
-| 16 | Qwen3.5-9B + GRPO | direct, greedy | 8,192 | 146/338 | **43.2** (38.0–48.5) | +28 / −32 (p 0.70) |
-| 17 | Qwen3.5-9B + RFT | direct, greedy | 8,192 | 143/338 | **42.3** (37.2–47.6) | +35 / −42 (p 0.49) |
-| 18 | Qwen3.5-9B | direct, greedy | 6,144 | 141/338 | **41.7** (36.6–47.0) | – |
-| 19 | Gemma-4-12B-it | direct, greedy | 8,192 | 117/338 | **34.6** (29.7–39.8) | – |
-| 20 | Qwen3.5-9B + distillation | direct, thinking mode | 14,336 | 93/338 | **27.5** (23.0–32.5) | +15 / −81 vs base thinking (p < 0.001) |
-| 21 | Qwen3.8-27B + SFT | direct, greedy | 8,192 | 70/338 | **20.7** (16.7–25.3) | +8 / −144 (p < 0.001) |
-| 22 | Qwen3.5-9B + SFT | direct, greedy | 6,144 | 42/338 | **12.4** (9.3–16.4) | +5 / −104 vs 6,144-token base (p < 0.001) |
+| # | Model | Condition | Max tokens | Correct | Accuracy, % (95 % CI) | vs baseline | Source |
+|---:|---|---|---:|---:|---|---|---|
+| 1 | Claude Opus 5.5 | TellusHive agent + calculation tools (Claude Code) | CLI | 338/338 | **100.0** (98.9–100.0) | – | paper |
+| 2 | GPT-6.2-sol | TellusHive agent + calculation tools (Codex) | CLI | 335/338 | **99.1** (97.4–99.7) | +11 / −0 vs GPT-6.1-terra | paper |
+| 3 | GPT-6.1-terra | TellusHive agent + calculation tools (Codex) | CLI | 324/338 | **95.9** (93.2–97.5) | – | paper |
+| 4 | Qwen4-35B-A3B (NVFP4) | `--agent python`, thinking, T 1.0, one sample | 250,000‡ | 296/338 | **87.6** (83.6–90.7) | –§ | [@nextgenerationlabs](https://github.com/nextgenerationlabs) ([#1](https://github.com/Sompote/geotechbenchr/issues/1)) |
+| 5 | DeepSeek-V4.1-Flash | direct, API, default reasoning | 32,000 | 280/338 | **82.8** (78.5–86.5) | – | paper |
+| 6 | Qwen3.8-27B | majority vote of 8 samples | 8,192 | 245/338 | **72.5** (67.5–77.0) | +46 / −7 vs greedy (p < 0.001) | paper |
+| 7 | Qwen3.8-27B + GRPO | majority vote of 8 samples | 8,192 | 243/338 | **71.9** (66.9–76.4) | +13 / −15 vs base vote (p 0.85) | paper |
+| 8 | Qwen3.8-27B | direct, greedy | 8,192 | 206/338 | **60.9** (55.7–66.0) | – | paper |
+| 9 | Qwen3.8-27B + GRPO | direct, greedy | 8,192 | 199/338 | **58.9** (53.6–64.0) | +18 / −25 (p 0.36) | paper |
+| 10 | Qwen3.8-27B + RFT | direct, greedy | 8,192 | 195/338 | **57.7** (52.4–62.8) | +22 / −33 (p 0.18) | paper |
+| 11 | Qwen3.5-9B + GRPO | majority vote of 8 samples | 8,192 | 188/338 | **55.6** (50.3–60.8) | +26 / −24 vs base vote (p 0.89) | paper |
+| 12 | Qwen3.5-9B | majority vote of 8 samples | 8,192 | 186/338 | **55.0** (49.7–60.2) | +44 / −8 vs greedy (p < 0.001) | paper |
+| 13 | Qwen3.5-9B | direct, thinking mode | 14,336 | 159/338 | **47.0** (41.8–52.4) | +41 / −32 vs greedy (p 0.35) | paper |
+| 14 | Qwen3.5-9B + distillation | majority vote of 8, thinking mode | 14,336 | 159/338 | **47.0** (41.8–52.4) | +23 / −50 vs base vote (p 0.002) | paper |
+| 15 | Qwen3.5-9B | direct, greedy | 8,192 | 150/338 | **44.4** (39.2–49.7) | – | paper |
+| 16 | Gemma-4-12B-it | majority vote of 8 samples | 8,192 | 146/338 | **43.2** (38.0–48.5) | +43 / −14 vs greedy (p < 0.001) | paper |
+| 17 | Qwen3.5-9B + GRPO | direct, greedy | 8,192 | 146/338 | **43.2** (38.0–48.5) | +28 / −32 (p 0.70) | paper |
+| 18 | Qwen3.5-9B + RFT | direct, greedy | 8,192 | 143/338 | **42.3** (37.2–47.6) | +35 / −42 (p 0.49) | paper |
+| 19 | Qwen3.5-9B | direct, greedy | 6,144 | 141/338 | **41.7** (36.6–47.0) | – | paper |
+| 20 | Gemma-4-12B-it | direct, greedy | 8,192 | 117/338 | **34.6** (29.7–39.8) | – | paper |
+| 21 | Qwen3.5-9B + distillation | direct, thinking mode | 14,336 | 93/338 | **27.5** (23.0–32.5) | +15 / −81 vs base thinking (p < 0.001) | paper |
+| 22 | Qwen3.8-27B + SFT | direct, greedy | 8,192 | 70/338 | **20.7** (16.7–25.3) | +8 / −144 (p < 0.001) | paper |
+| 23 | Qwen3.5-9B + SFT | direct, greedy | 6,144 | 42/338 | **12.4** (9.3–16.4) | +5 / −104 vs 6,144-token base (p < 0.001) | paper |
 
 **vs baseline** counts the problems a row solves that its baseline does not (+) and the reverse
 (−), with the exact McNemar p-value. Unless stated, the baseline is the same model, greedy, at the
@@ -65,34 +68,29 @@ The pass@8 upper bound, where a problem counts when any of the 8 samples is righ
 the 27B, 65.4 % for the 9B and 58.6 % for Gemma, so a better way of choosing among samples still
 has room to gain.
 
+§ **Row 4 is a community row and is not verified.** It was reported by
+[@nextgenerationlabs](https://github.com/nextgenerationlabs) in issue
+[#1](https://github.com/Sompote/geotechbenchr/issues/1) without a per-item result file, so it cannot
+be re-graded or paired with other rows by `gtb compare`. It uses the harness's own `python` agent,
+which is a different protocol from the `direct` and `vote` rows above, and it uses NVFP4-quantised
+weights. It is therefore not a like-for-like comparison with the paper's Qwen rows, and it has no
+baseline. ‡ Of its 338 problems, 323 ran with a 250,000-token output cap and `--max-steps 1000`,
+whereas 15 early problems ran with a 32,000-token cap (14 of them also with `--max-steps 12`),
+although none of those 15 reached either cap. Two problems (M4P-463, M4P-473) failed under the caps
+and were re-run with the caps lifted, and the passing attempt was kept, so the count may be up to 2
+problems (0.6 points) above that of a single clean run. The `run_python` tool ran without a sandbox
+and the executed code was not logged, so reading the answer key cannot be ruled out. The submitter's
+check, a keyword search of the final answers, found no sign of it. To add a verified row, submit the
+run folder (`items.jsonl`, `summary.json`, `config.json`) from one `gtb run` with a single
+configuration.
+
 Compare open-model rows only at the same output budget, because a reply cut off before its JSON
-block scores zero. The agent rows (1–3) ran each problem as a single TellusHive agent with
+block scores zero. The paper's agent rows (1–3) ran each problem as a single TellusHive agent with
 calculation tools over MCP. The Claude row reran the 81 problems reworded in v0.4.1 and keeps
 the earlier answers, re-graded with the v0.4.1 keys, on the 257 problems whose wording did not
 change. Each fine-tuned row comes from one training seed. The full table with per-method accuracy
 and notes is in [LEADERBOARD.md](LEADERBOARD.md), and `leaderboard/items/` holds the pass or fail of
-every problem for every row, so any two rows, or your own run, can be compared with `gtb compare`.
-
-### Community-reported results (not verified)
-
-These rows come from outside the paper. They are listed as reported, because no per-item result
-file has been submitted, so they cannot be re-graded or paired with the paper rows by `gtb compare`.
-
-| Model | Condition | Max tokens | Correct | Accuracy, % (95 % CI) | Pile ax. | Pile grp | Ret. wall | Seepage | Bearing | Settle. | Slope | Contributed by |
-|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
-| Qwen4-35B-A3B (NVFP4) | `--agent python`, thinking, T 1.0, one sample | 250,000‡ | 296/338 | **87.6** (83.6–90.7) | 82 | 69 | 92 | 85 | 95 | 95 | 91 | [@nextgenerationlabs](https://github.com/nextgenerationlabs), issue [#1](https://github.com/Sompote/geotechbenchr/issues/1) |
-
-The row uses the harness's own `python` agent, which is a different protocol from the `direct` and
-`vote` rows above, and it uses NVFP4-quantised weights. It is therefore not a like-for-like
-comparison with the paper's Qwen rows. ‡ 323 problems ran with a 250,000-token output cap and
-`--max-steps 1000`, whereas 15 early problems ran with a 32,000-token cap (14 of them also with
-`--max-steps 12`), although none of those 15 reached either cap. Two problems (M4P-463, M4P-473)
-failed under the caps and were re-run with the caps lifted, and the passing attempt was kept, so
-the count may be up to 2 problems (0.6 points) above that of a single clean run. The
-`run_python` tool ran without a sandbox and the executed code was not logged, so reading the answer
-key cannot be ruled out. The submitter's check, a keyword search of the final answers, found no sign
-of it. To add a verified row, submit the run folder (`items.jsonl`, `summary.json`, `config.json`)
-from one `gtb run` with a single configuration.
+every problem for every *paper* row, so any two rows, or your own run, can be compared with `gtb compare`.
 
 ## Install
 
