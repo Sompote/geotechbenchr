@@ -78,9 +78,9 @@ every problem for every row, so any two rows, or your own run, can be compared w
 These rows come from outside the paper. They are listed as reported, because no per-item result
 file has been submitted, so they cannot be re-graded or paired with the paper rows by `gtb compare`.
 
-| Model | Condition | Max tokens | Correct | Accuracy, % (95 % CI) | Pile ax. | Pile grp | Ret. wall | Seepage | Bearing | Settle. | Slope | Source |
+| Model | Condition | Max tokens | Correct | Accuracy, % (95 % CI) | Pile ax. | Pile grp | Ret. wall | Seepage | Bearing | Settle. | Slope | Contributed by |
 |---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
-| Qwen4-35B-A3B (NVFP4) | `--agent python`, thinking, T 1.0, one sample | 250,000‡ | 296/338 | **87.6** (83.6–90.7) | 82 | 69 | 92 | 85 | 95 | 95 | 91 | [#1](https://github.com/Sompote/geotechbenchr/issues/1) |
+| Qwen4-35B-A3B (NVFP4) | `--agent python`, thinking, T 1.0, one sample | 250,000‡ | 296/338 | **87.6** (83.6–90.7) | 82 | 69 | 92 | 85 | 95 | 95 | 91 | [@nextgenerationlabs](https://github.com/nextgenerationlabs), issue [#1](https://github.com/Sompote/geotechbenchr/issues/1) |
 
 The row uses the harness's own `python` agent, which is a different protocol from the `direct` and
 `vote` rows above, and it uses NVFP4-quantised weights. It is therefore not a like-for-like
