@@ -73,6 +73,27 @@ change. Each fine-tuned row comes from one training seed. The full table with pe
 and notes is in [LEADERBOARD.md](LEADERBOARD.md), and `leaderboard/items/` holds the pass or fail of
 every problem for every row, so any two rows, or your own run, can be compared with `gtb compare`.
 
+### Community-reported results (not verified)
+
+These rows come from outside the paper. They are listed as reported, because no per-item result
+file has been submitted, so they cannot be re-graded or paired with the paper rows by `gtb compare`.
+
+| Model | Condition | Max tokens | Correct | Accuracy, % (95 % CI) | Pile ax. | Pile grp | Ret. wall | Seepage | Bearing | Settle. | Slope | Source |
+|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Qwen4-35B-A3B (NVFP4) | `--agent python`, thinking, T 1.0, one sample | 250,000‡ | 296/338 | **87.6** (83.6–90.7) | 82 | 69 | 92 | 85 | 95 | 95 | 91 | [#1](https://github.com/Sompote/geotechbenchr/issues/1) |
+
+The row uses the harness's own `python` agent, which is a different protocol from the `direct` and
+`vote` rows above, and it uses NVFP4-quantised weights. It is therefore not a like-for-like
+comparison with the paper's Qwen rows. ‡ 323 problems ran with a 250,000-token output cap and
+`--max-steps 1000`, whereas 15 early problems ran with a 32,000-token cap (14 of them also with
+`--max-steps 12`), although none of those 15 reached either cap. Two problems (M4P-463, M4P-473)
+failed under the caps and were re-run with the caps lifted, and the passing attempt was kept, so
+the count may be up to 2 problems (0.6 points) above that of a single clean run. The
+`run_python` tool ran without a sandbox and the executed code was not logged, so reading the answer
+key cannot be ruled out. The submitter's check, a keyword search of the final answers, found no sign
+of it. To add a verified row, submit the run folder (`items.jsonl`, `summary.json`, `config.json`)
+from one `gtb run` with a single configuration.
+
 ## Install
 
 ```bash
@@ -196,6 +217,17 @@ The image contains the harness, both SDKs and the data, and runs as an unprivile
 the `python` agent's code stays inside the container. Claude Code is not included, since it
 needs your interactive login; run `claude-code/` models outside Docker.
 
+## Harbor tasks
+
+The `harbor/` folder packages the same v0.4.1 items as tasks in the
+[Harbor](https://github.com/laude-institute/harbor) format, so any Harbor agent (Claude Code,
+Terminus-2, oracle, no-op) can be run on `holdout_v1` (338 tasks) or `train_v1` (680 tasks) with
+`cd harbor && harbor run -p datasets/holdout_v1 -a oracle`. Each task runs in its own container
+and is graded by the same rules as this harness. See `harbor/README.md` for the agents, the
+host Claude Code agent that uses your own login, and how to rebuild the tasks with
+`adapter/build_tasks.py`. This folder replaces the earlier `Sompote/geotechbench-harbor`
+repository, whose history it keeps.
+
 ## Fine-tuned and local models
 
 Any model you can serve behind an OpenAI-compatible endpoint can be scored, which is how the
@@ -215,6 +247,7 @@ docs/METHODOLOGY.md      split, protocol and how the paper conditions were run
 tools/import_paper.py    rebuilds the leaderboard from the paper's result files (--check)
 tests/                   offline tests (pytest)
 Dockerfile               optional container
+harbor/                  the items as Harbor tasks (adapter, agents, datasets/holdout_v1, datasets/train_v1)
 ```
 
 ## Data, licence and citation
